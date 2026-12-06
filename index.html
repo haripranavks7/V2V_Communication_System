@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JARVIS V2V Mesh Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="drive-shell speed-calm" id="driveShell">
+      <i class="ambient ambient-a"></i><i class="ambient ambient-b"></i>
+      <header class="statusbar">
+        <div class="brand"><span class="brand-mark"><i></i><i></i><i></i></span><span>JARVIS</span><em>V2V MESH</em></div>
+        <div class="journey-status"><span class="pulse"></span><span>DRIVE MODE</span><strong>CHENNAI</strong><span class="weather">☁ 29°</span></div>
+        <div class="system-status"><button class="receiver offline" id="hardwareConnect" title="Connect ESP32 receiver"><i></i><span id="receiverLabel">ESP32 OFFLINE</span></button><span>5G</span><span class="signal">▂▄▆█</span><span id="clock">09:42</span></div>
+      </header>
+
+      <section class="main-stage">
+        <section class="app-view active" data-view="nav">
+          <div class="view-topline">
+            <div><p class="eyebrow">LIVE NAVIGATION</p><h1>Anna Nagar <span>→</span> T. Nagar</h1></div>
+            <div class="arrival"><p>ESTIMATED ARRIVAL</p><strong>10:24</strong><span>· 18 min</span></div>
+          </div>
+          <div class="nav-grid">
+            <article class="map-card">
+              <div class="city-map satellite-active" id="cityMap">
+                <div class="satellite-tiles" id="satelliteTiles"></div>
+                <div class="map-toolbar"><span class="map-live"><i></i> LIVE TRAFFIC</span><button class="map-live map-layer-toggle" id="satelliteToggle" aria-pressed="true"><span id="satelliteLabel">SATELLITE + TRAFFIC</span></button><button class="map-control" id="followCar" title="Recenter">⌖</button><button class="map-control" id="layers" title="Map layers">≡</button></div>
+                <svg class="map-roads" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="minor-road" d="M-50 460 C180 330 300 550 560 410 S870 210 1080 280"/><path class="minor-road" d="M90 -30 C260 170 330 190 505 280 S800 545 1030 510"/><path class="major-road" d="M-80 170 C170 240 250 180 420 280 S710 360 1080 120"/><path class="major-road" d="M250 -60 C330 130 490 150 590 250 S800 480 860 660"/><path class="artery" d="M-40 515 C200 410 340 505 480 395 S700 245 1030 260"/><path class="route-glow" d="M105 438 C250 380 360 470 480 395 S665 245 850 260"/><path class="route" d="M105 438 C250 380 360 470 480 395 S665 245 850 260"/><path class="alternate-route" d="M105 438 C260 300 470 340 570 215 S735 170 850 260"/><path class="traffic-heavy" d="M490 390 C550 350 610 300 670 275"/><path class="traffic-medium" d="M290 432 C340 455 390 454 425 430"/>
+                </svg>
+                <span class="neighborhood n1">ANNA NAGAR</span><span class="neighborhood n2">NUNGAMBAKKAM</span><span class="neighborhood n3">TEYNAMPET</span><span class="neighborhood n4">T. NAGAR</span>
+                <button class="place place-cafe"><b>☕</b><span>CAFÉ</span></button><button class="place place-hospital"><b>+</b><span>HOSPITAL</span></button><button class="place place-fuel"><b>⛽</b><span>FUEL</span></button><button class="place place-park"><b>♧</b><span>PARK</span></button>
+                <div class="map-pin origin"><span></span><b>YOU</b></div><div class="map-pin destination"><span></span><b>DESTINATION</b></div>
+                <div class="vehicle-dot" id="mapVehicle"><i class="vehicle-ring"></i><span class="vehicle-heading">➤</span></div>
+                <div class="map-label label-heavy"><i></i> SLOW CORRIDOR<br><span>Anna Salai · 14 km/h</span></div>
+                <div class="map-scale">500 m</div><div class="map-attribution">Imagery © Esri</div>
+                <button class="route-change" id="suggestRoute"><span>SMART</span><strong>Save 4 min</strong><small>Use the quieter corridor</small><i>›</i></button>
+              </div>
+              <footer class="map-legend"><span><i class="green"></i>Clear</span><span><i class="amber"></i>Moderate</span><span><i class="red"></i>Heavy</span><span><i class="blue"></i>Your route</span></footer>
+            </article>
+            <aside class="route-panel">
+              <div class="next-turn"><span class="turn-icon">↱</span><div><p>NEXT TURN</p><h2>Turn right</h2><span>G.N. Chetty Road</span></div><strong>420<span>m</span></strong></div>
+              <div class="route-progress"><div class="progress-stops"><span></span><i></i><span class="end-dot"></span></div><div><p>Anna Nagar</p><small>Current position</small><p>T. Nagar</p><small>Destination · 8.2 km</small></div></div>
+              <div class="traffic-note"><span>◒</span><p><strong>Traffic building</strong><br>Anna Salai is slower than usual.</p><button id="alternateRoute">ALT ›</button></div>
+              <div class="route-actions"><button id="muteNav"><span>⌁</span> Sound on</button><button id="endDrive">End drive</button></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="app-view" data-view="v2v">
+          <div class="view-topline v2v-heading"><div><p class="eyebrow">VEHICLE-TO-VEHICLE NETWORK</p><h1>Nearby <span>V2V Mesh</span></h1></div><div class="mesh-health"><span><i class="live-dot"></i> MESH HEALTHY</span><strong>3 verified nodes nearby</strong></div></div>
+          <div class="v2v-layout">
+            <article class="road-radar-card"><header class="radar-head"><span><i class="pulse"></i> X-RAY FORWARD FIELD</span><small>RANGE 120 m</small></header><div class="xray-road"><div class="scan-lines"></div><i class="lane lane-one"></i><i class="lane lane-two"></i><i class="lane lane-three"></i><i class="road-horizon"></i><i class="distance-line d1"><span>40 m</span></i><i class="distance-line d2"><span>80 m</span></i><button class="radar-car car-a" data-car="TN 07 CC 4821" data-type="Sedan · 18 m ahead" data-message="Please share your intended turn or route preference."><i class="car-top"></i><i class="car-body"></i><b>TN 07 CC 4821</b><small>18 m ahead</small></button><button class="radar-car car-b" data-car="TN 38 JM 0043" data-type="SUV · 61 m ahead" data-message="Please share your intended turn or route preference."><i class="car-top"></i><i class="car-body"></i><b>TN 38 JM 0043</b><small>61 m ahead</small></button><div class="own-car"><i></i><b>YOU</b><span class="rear-glow"></span></div><div class="radar-copy"><p>VEHICLE DENSITY · LOW</p><span>All paths verified with mesh data</span></div><div class="chase-hud"><span class="chase-tag">XRAY TRACKING · ACTIVE</span><span class="target-lock">TARGET LOCK<br><b>FRONT NODE 18 m</b></span><i class="chase-corners"></i></div></div><footer class="radar-footer"><span><i class="good"></i> Collision prediction online</span><button id="receiverStatus">Receiver feed ›</button></footer></article>
+            <aside class="nearby-panel"><div class="nearby-title"><h2>Nearby vehicles</h2><span>SECURE ID</span></div><div class="vehicle-list"><button class="vehicle-row" data-car="TN 07 CC 4821" data-type="Sedan · 18 m ahead" data-message="Please share your intended turn or route preference."><i class="mini-car"></i><div><strong>TN 07 CC 4821</strong><span>Sedan · Moving 42 km/h</span></div><b>18 m</b></button><button class="vehicle-row" data-car="TN 38 JM 0043" data-type="SUV · 61 m ahead" data-message="Please share your intended turn or route preference."><i class="mini-car suv"></i><div><strong>TN 38 JM 0043</strong><span>SUV · Keeping lane</span></div><b>61 m</b></button><button class="vehicle-row" data-car="TN 22 BQ 0924" data-type="Hatchback · 96 m ahead" data-message="Please share your intended turn or route preference."><i class="mini-car hatch"></i><div><strong>TN 22 BQ 0924</strong><span>Hatchback · Turning soon</span></div><b>96 m</b></button></div><article class="incoming-card disconnected" id="incomingCard"><i></i><div><p>ESP32 RECEIVER</p><strong id="incomingStatus">Connect an ESP32 receiver</strong></div><span>›</span></article></aside>
+          </div>
+        </section>
+
+        <section class="app-view" data-view="cameras">
+          <div class="view-topline"><div><p class="eyebrow">PERIMETER AWARENESS</p><h1>360° <span>camera feed</span></h1></div><div class="camera-clock"><span>● REC</span> 00:14:26</div></div>
+          <div class="camera-grid"><button class="camera-feed selected" data-cam="Front camera"><div class="camera-scene front-scene"><i class="lane-perspective"></i><i class="cam-vehicle ahead"></i></div><span><i></i> FRONT</span><b>1080P</b></button><button class="camera-feed" data-cam="Left camera"><div class="camera-scene left-scene"><i class="mirror-road"></i><i class="cam-vehicle side"></i></div><span><i></i> LEFT</span><b>1080P</b></button><button class="camera-feed" data-cam="Right camera"><div class="camera-scene right-scene"><i class="mirror-road"></i><i class="cam-vehicle side"></i></div><span><i></i> RIGHT</span><b>1080P</b></button><button class="camera-feed" data-cam="Rear camera"><div class="camera-scene rear-scene"><i class="lane-perspective reverse"></i><i class="cam-vehicle rear-car"></i></div><span><i></i> REAR</span><b>1080P</b></button><button class="camera-feed" data-cam="Driver assist"><div class="camera-scene dash-scene"><i class="dash-road"></i><i class="cam-vehicle dash-car"></i></div><span><i></i> DRIVER</span><b>AI</b></button><article class="birdseye"><i class="bird-grid"></i><i class="bird-car"></i><i class="bird-radar r1"></i><i class="bird-radar r2"></i><i class="bird-radar r3"></i><h2>TOP VIEW</h2><p>ALL CLEAR · 3 NODES</p></article></div><footer class="camera-bottom"><span><i class="good"></i> Cameras synchronized</span><button id="openAllCams">Open 360° view ›</button></footer>
+        </section>
+
+        <section class="app-view" data-view="media">
+          <div class="view-topline"><div><p class="eyebrow">IN-CAR MEDIA</p><h1>Drive <span>soundtrack</span></h1></div><div class="arrival"><p>ROAD NOISE</p><strong>LOW</strong><span>· adaptive audio</span></div></div>
+          <div class="media-layout"><article class="now-playing"><div class="album-art">◒</div><div><p class="eyebrow">NOW PLAYING</p><h2>Midnight City</h2><span>M83 · Electronic Drive</span><div class="track-progress"><i></i></div><small>02:14 <b>— 04:03</b></small></div><div class="player-controls"><button>‹</button><button class="play" id="playPause">▶</button><button>›</button></div></article><aside class="radio-panel"><p class="eyebrow">JARVIS RADIO</p><h2>Choose your station</h2><button class="station active"><i></i><span>98.3 FM</span><small>City beats</small></button><button class="station"><i></i><span>104.8 FM</span><small>Indie drive</small></button><button class="station"><i></i><span>91.9 FM</span><small>Morning talk</small></button></aside></div>
+        </section>
+
+        <section class="app-view" data-view="history">
+          <div class="view-topline"><div><p class="eyebrow">MESH ACTIVITY</p><h1>Safety <span>history</span></h1></div><div class="history-total"><strong id="historyTotal">86</strong><span>verified mesh calls</span></div></div>
+          <div class="history-layout"><article class="history-main"><div class="history-tabs"><button class="history-tab active" data-range="10">10 DAYS</button><button class="history-tab" data-range="30">30 DAYS</button><button class="history-tab" data-range="365">YEAR</button></div><div class="stat-row"><article><span>SAFETY ALERTS</span><strong id="safetyCount">12</strong><i class="up">+8%</i></article><article><span>INFO REQUESTS</span><strong id="infoCount">29</strong><i class="up">+12%</i></article><article><span>AVG RESPONSE</span><strong id="responseTime">1.4<span>s</span></strong><i class="down">fast</i></article></div><div class="call-list" id="callList"></div></article><aside class="trip-summary"><p>RECURRING ROUTES</p><h2>Drive activity</h2><div id="tripList"></div><div class="safety-score"><span>SAFETY SCORE</span><strong>94<small>/100</small></strong><div><i></i></div><p>Excellent awareness across your recent drives.</p></div></aside></div>
+        </section>
+      </section>
+
+      <div class="speed-cluster"><div class="speed-trails"><i></i><i></i><i></i><i></i><i></i></div><div class="flame-arc"><i></i><i></i><i></i><i></i><i></i></div><div class="speed-ring"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62"></circle><circle class="speed-arc" id="speedArc" cx="70" cy="70" r="62"></circle></svg><div><strong id="speedValue">46</strong><span>km/h</span></div></div><div class="speed-meta"><span id="speedStatus"><i class="road-clear"></i> ROAD CLEAR</span><b id="speedMode">CALM CRUISE</b></div><div class="speed-controls"><button data-speed-delta="-10" aria-label="Reduce speed">−</button><span>ADJUST SPEED</span><button data-speed-delta="10" aria-label="Increase speed">+</button></div></div>
+      <nav class="app-dock"><button class="dock-item active" data-target="nav"><span class="dock-icon">⌖</span><small>Navigate</small></button><button class="dock-item" data-target="v2v"><span class="dock-icon v2v-icon">⌁</span><small>V2V Mesh</small><i class="dock-ping"></i></button><button class="dock-item" data-target="cameras"><span class="dock-icon">◉</span><small>Cameras</small></button><button class="dock-item" data-target="media"><span class="dock-icon media-icon">♪</span><small>Media</small></button><button class="dock-item" data-target="history"><span class="dock-icon">◷</span><small>History</small></button></nav>
+
+      <div class="toast" id="toast"><span>✓</span><p id="toastText">Route updated</p></div>
+      <div class="request-modal modal" id="requestModal" aria-hidden="true"><div class="modal-card request-card"><button class="close-modal">×</button><p class="eyebrow">VEHICLE INFO REQUEST</p><div class="requested-car"><div class="request-car-shape"></div><div><h2 id="requestCar">TN 07 CC 4821</h2><span id="requestType">Sedan · 18 m ahead</span></div></div><div class="voice-box" id="voiceBox"><span class="mic-icon">⌁</span><div><span>VOICE REQUEST</span><p id="voiceTranscript">“Please share your intended turn or route preference.”</p></div><button id="recordVoice">Hold to speak</button></div><p class="confirmation-copy">Your voice is transcribed on this display. Confirm before the request is shared with the vehicle.</p><div class="modal-actions"><button class="secondary close-modal">Cancel</button><button class="primary" id="sendRequest">Confirm &amp; send <span>›</span></button></div></div></div>
+      <div class="hardware-modal modal" id="hardwareModal" aria-hidden="true"><div class="modal-card hardware-card"><button class="close-hardware close-modal">×</button><p class="eyebrow">ESP32 RECEIVER BRIDGE</p><h2>Connect the hardware alert feed</h2><p class="hardware-copy">The dashboard accepts accident alerts only from your ESP32 receiver over local Wi‑Fi. Flash the supplied Arduino sketch, then use its local address below.</p><label for="espAddress">ESP32 WebSocket address</label><div class="address-input"><input id="espAddress" spellcheck="false" autocomplete="off" placeholder="ws://192.168.4.1:81" /><button class="primary" id="connectHardware">Connect</button></div><p class="hardware-hint">Use the address printed by Arduino Serial Monitor, for example <b>ws://192.168.4.1:81</b>.</p><div class="hardware-state" id="hardwareState"><i></i><span>Not connected — waiting for ESP32 address</span></div><div class="hardware-guide"><span>01</span><p>ESP32 receives the V2V packet through ESP-NOW.</p><span>02</span><p>It relays a verified crash packet to this display.</p></div></div></div>
+      <div class="alert-overlay" id="alertOverlay" aria-hidden="true"><div class="alert-scanner"></div><div class="alert-content"><div class="alert-top"><span class="incident-badge"><i>!</i> INCOMING V2V SAFETY ALERT</span><span id="incidentTime">09:47:15</span></div><div class="alert-main"><div><p class="alert-kicker">ACCIDENT AHEAD · RECEIVED FROM</p><h1 id="alertPlate">TN 10 AX 7398</h1><p class="alert-detail" id="alertDescription">Multi-vehicle collision reported on Anna Salai, 680 m ahead.</p><div class="sender-profile"><div class="sender-model"><span></span><i></i></div><div><span>ALERTING VEHICLE</span><strong>Grey SUV · Verified mesh node</strong><small>Location accuracy ±5 m</small></div></div></div><div class="incident-map"><div class="incident-road"></div><div class="crash-icon">✦</div><div class="alert-car-alert"></div><div class="alert-car-you"></div><span class="distance-label">680 m AHEAD</span></div></div><div class="slowdown"><div class="slow-ring"><i></i><strong id="alertSpeed">46</strong><span>km/h</span></div><div><p>AUTOMATIC SAFETY RESPONSE</p><h2>Slowing down for the incident</h2><span>Adaptive cruise control is reducing your speed and rerouting around the affected corridor.</span></div><div class="slow-status"><i></i> ACTIVE<br><small>V2V verified</small></div></div><div class="alert-actions"><button class="secondary" id="dismissAlert">Dismiss alert</button><button class="primary" id="showRouteFromAlert">View safer route <span>›</span></button></div></div></div>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
